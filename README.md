@@ -1,24 +1,51 @@
-# **Hi 👋, I'm Marius**
+# Hi, I'm Marius
 
-### Student • Software Engineer • F1 Enthusiast
+### CSE Undergrad • Software Engineer • F1 Enthusiast
 
-I'm a software engineer with a strong appreciation for front-end development. I enjoy building
-scalable, reliable systems, but what I truly love is crafting clean, intuitive interfaces with
-subtle, thoughtful details woven into the design.
+I am a Computer Science and Engineering student at POLITEHNICA Bucharest with experience in full-stack web development, concurrent systems, and robotics frameworks. I focus on building reliable software architectures, responsive user interfaces, and scalable developer tools.
 
-### **Currently working on:**
+### Currently Working On:
 
-<a href="https://brickbot.ro" target="_blank"><b>BrickBot Team Website</b></a>: Redesigning and optimising the website I made for the FTC robotics team that I mentor.<br>
-<b>BrickBot Website Dashboard</b>: Designing the backend for the dashboard that manages the content across BrickBot's web presence.
+- **Robotics Competition Tracker**: Developing a service in Python that consumes REST APIs to track tournament progress in real time and trigger automated match alerts via Discord webhooks.
+- **Robotics Team Mentorship**: Guiding FTC team BrickBot through engineering, CAD, and software architecture.
 
-### Connect with me:
+### Featured Projects:
 
-<a href="https://linkedin.com/in/marius-baican" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linkedin/linkedin-original.svg" alt="linkedin" width="42" height="42"/></a>
-<a href="mailto:marius.baican18@gmail.com" target="_blank"><img src="mail.png" alt="linkedin" width="42" height="42"/></a>
+- **AI Coding Agent**: CLI coding agent using the OpenAI SDK and NVIDIA NIM APIs with function calling for autonomous filesystem and terminal operations.
+- **Robotics Quickstart Library**: Event-driven robotics framework in Java/Kotlin with modular subsystems, motion profiling, and input record-and-playback capabilities.
+- **BrickBot Team Website**: Full-stack Next.js and Tailwind CSS site deployed on Vercel and accelerated via Cloudflare CDN.
 
-### My tech stack:
+### Connect With Me:
 
-<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="43" height="43"/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="45" height="45"/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="50" height="50"/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="50" height="50"/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" alt="react" width="42" height="42"/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="typescript" width="41" height="41"/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="react" width="41" height="41"/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg" alt="nextjs" width="43" height="43"/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vercel/vercel-original.svg" alt="vercel" width="43" height="43"/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="git" width="42" height="42"/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="45" height="45"/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/figma/figma-original.svg" alt="figma" width="42" height="42"/>
+<a href="https://linkedin.com/in/mariusbaican" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linkedin/linkedin-original.svg" alt="LinkedIn" width="40" height="40"/></a>
+<a href="mailto:marius.baican18@gmail.com" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/google/google-original.svg" alt="Email" width="40" height="40"/></a>
 
-<h3 align="left">Support my work:</h3>
-<p><a href="https://www.buymeacoffee.com/marius.baican" target="_blank"> <img align="left" src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="50" width="210" alt="marius.baican" /></a></p><br><br><br><br>
+### Tech Stack:
+
+**Languages**
+<p>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="C" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kotlin/kotlin-original.svg" alt="Kotlin" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original-wordmark.svg" alt="Go" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML5" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS3" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/oracle/oracle-original.svg" alt="SQL" width="40" height="40"/>
+</p>
+
+**Frameworks, Platforms & Tools**
+<p>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg" alt="Next.js" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cloudflare/cloudflare-original.svg" alt="Cloudflare" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vercel/vercel-original.svg" alt="Vercel" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="Git" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="Linux" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg" alt="VS Code" width="40" height="40"/>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/androidstudio/androidstudio-original.svg" alt="Android Studio" width="40" height="40"/>
+</p>
