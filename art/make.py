@@ -121,17 +121,17 @@ def hero():
 # --- Pallow: friends settling on the sofa ---------------------------------------------------------
 def pallow():
     h, ink, blue, dark = 440, '#1E1F4F', '#5560C4', '#3E479F'
-    def cushion(name, x, y, color, stripe, rot, inner=''):
-        shape = 'M-62-58Q0-44 62-58Q50 0 62 58Q0 44-62 58Q-50 0-62-58Z'
+    shape = 'M-62-58Q0-44 62-58Q50 0 62 58Q0 44-62 58Q-50 0-62-58Z'
+    def cushion(name, x, y, color, stripe, rot):
         stripes = ''.join(f'<path d="M{i}-60V60" stroke="{stripe}" stroke-width="13"/>' for i in range(-45, 60, 30))
-        return (f'<g transform="translate({x} {y}) rotate({rot})">{inner}<path d="{shape}" fill="{color}"/>{stripes}'
+        return (f'<g transform="translate({x} {y}) rotate({rot})"><path d="{shape}" fill="{color}"/><g clip-path="url(#cushion)">{stripes}</g>'
                 f'<path d="{shape}" fill="none" stroke="{ink}" stroke-width="7" stroke-linejoin="round"/>'
                 f'<rect x="-46" y="-21" width="92" height="42" rx="12" fill="#fff"/>{text(name, 0, 10, 28, ink, 100, 800, .5)}</g>')
     def note(s, x, y, cls):
         w = width(s, 25, 100, 700) + 40
         return (f'<g class="{cls}" style="transform-origin:{x}px {y + 40}px"><path d="M{x - 12} {y + 20}h24l-12 18z" fill="{ink}"/>'
                 f'<rect x="{x - w / 2}" y="{y - 26}" width="{w}" height="50" rx="14" fill="{ink}"/>{text(s, x, y + 8, 25, "#fff", 100, 700, .5)}</g>')
-    body = (f'<rect y="372" width="{W}" height="70" fill="#F59BAD"/><rect y="366" width="{W}" height="7" fill="#FFF0C2"/>'
+    body = (f'<clipPath id="cushion"><path d="{shape}"/></clipPath><rect y="372" width="{W}" height="70" fill="#F59BAD"/><rect y="366" width="{W}" height="7" fill="#FFF0C2"/>'
             f'<path d="M630 385l-12 34M1085 385l12 34" stroke="#8A5524" stroke-width="16" stroke-linecap="round"/>'
             f'<path d="M600 330V170Q600 118 660 112Q760 70 857 100Q955 70 1055 112Q1115 118 1115 170V330Z" fill="{blue}"/>'
             f'<path d="M857 100V290" stroke="{dark}" stroke-width="7"/>'
