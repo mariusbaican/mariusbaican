@@ -1,51 +1,49 @@
-# Hi, I'm Marius
+<img src="art/name.svg" width="100%" alt="Marius Baican. Full-stack dev, robotics, CAD. Open to internships, Bucharest or remote.">
 
-### CSE Undergrad • Software Engineer • F1 Enthusiast
+I'm a Computer Science and Engineering student at POLITEHNICA Bucharest. I build web platforms from the database to the interface, and I mentor a robotics team. I also watch a lot of Formula 1.
 
-I am a Computer Science and Engineering student at POLITEHNICA Bucharest with experience in full-stack web development, concurrent systems, and robotics frameworks. I focus on building reliable software architectures, responsive user interfaces, and scalable developer tools.
+## Now
 
-### Currently Working On:
+<a href="https://github.com/mariusbaican/pallow"><img src="art/pallow.svg" width="100%" alt="Pallow: remember the little things about your friends. Cushions named after friends land on a sofa."></a>
 
-- **Robotics Competition Tracker**: Developing a service in Python that consumes REST APIs to track tournament progress in real time and trigger automated match alerts via Discord webhooks.
-- **Robotics Team Mentorship**: Guiding FTC team BrickBot through engineering, CAD, and software architecture.
+**[Pallow](https://github.com/mariusbaican/pallow)** is a mobile app, still in development. Tell it what's new with a friend, typed or out loud. It uses AI to pick out what's worth keeping, you check the list, and what you keep is stored on your phone.<br>
+<sub>TypeScript, Expo, React Native, SQLite, Cloudflare</sub>
 
-### Featured Projects:
+<a href="https://github.com/BrickBot15996/brickbot-docs/tree/remake"><img src="art/brickdocs.svg" width="100%" alt="BrickDocs: learn to build a robot, one part at a time. Three meshing gears turn together."></a>
 
-- **AI Coding Agent**: CLI coding agent using the OpenAI SDK and NVIDIA NIM APIs with function calling for autonomous filesystem and terminal operations.
-- **Robotics Quickstart Library**: Event-driven robotics framework in Java/Kotlin with modular subsystems, motion profiling, and input record-and-playback capabilities.
-- **BrickBot Team Website**: Full-stack Next.js and Tailwind CSS site deployed on Vercel and accelerated via Cloudflare CDN.
+**[BrickDocs](https://github.com/BrickBot15996/brickbot-docs/tree/remake)** teaches newcomers how a competition robot works. I'm rebuilding it around interactive lessons, where you turn the gears and take the robot apart yourself.<br>
+<sub>TypeScript, Astro, MDX</sub>
 
-### Connect With Me:
+## Projects
 
-<a href="https://linkedin.com/in/mariusbaican" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linkedin/linkedin-original.svg" alt="LinkedIn" width="40" height="40"/></a>
-<a href="mailto:marius.baican18@gmail.com" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/google/google-original.svg" alt="Email" width="40" height="40"/></a>
+<a href="https://github.com/BrickBot15996/brick-web"><img src="art/brick-web.svg" width="100%" alt="brick-web: a robotics team runs on this. The Auth, CMS and Stock apps feed one database, which feeds the Website and Links apps."></a>
 
-### Tech Stack:
+**[brick-web](https://github.com/BrickBot15996/brick-web)** is BrickBot's whole web platform: public site, links page, CMS, parts inventory and accounts. One login covers the team's apps, the database itself enforces each member's permissions, and the site takes card donations. [See it live](https://dev.brickbot.ro/en/).<br>
+<sub>TypeScript, Astro, React, Tailwind CSS, Supabase, Cloudflare, Stripe</sub>
 
-**Languages**
-<p>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="C" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kotlin/kotlin-original.svg" alt="Kotlin" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original-wordmark.svg" alt="Go" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML5" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS3" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/oracle/oracle-original.svg" alt="SQL" width="40" height="40"/>
-</p>
+<a href="https://github.com/BrickBot15996/new_quickstart"><img src="art/quickstart.svg" width="100%" alt="Quickstart: the framework our robots start from. A robot drives a path, collects a ball and shoots it, while a timeline shows its Drive, Intake and Shoot commands."></a>
 
-**Frameworks, Platforms & Tools**
-<p>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg" alt="Next.js" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cloudflare/cloudflare-original.svg" alt="Cloudflare" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vercel/vercel-original.svg" alt="Vercel" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="Git" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="Linux" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg" alt="VS Code" width="40" height="40"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/androidstudio/androidstudio-original.svg" alt="Android Studio" width="40" height="40"/>
-</p>
+**[Quickstart](https://github.com/BrickBot15996/new_quickstart)** is an FTC robot framework. You describe the robot as subsystems and its behaviour as commands, which run in sequence, in parallel or on a condition. It also handles motor control, motion profiles, localization and path following, and it can record a driver's run and replay it as an autonomous one.<br>
+<sub>Kotlin, Java</sub>
+
+## Experience
+
+<img src="art/top10.svg" width="100%" alt="Top 10 of 8,000+ teams worldwide, drawn as 8,000 dots with ten lit up.">
+
+**Robotics Team Mentor, BrickBot**, 2023 to present<br>
+Coached the team to its first World Championship qualification and a global top-10 finish out of 8,000+ teams. I guide students through engineering, CAD and software architecture.
+
+**Web Development Intern, Euronews Romania**, June to September 2026<br>
+Built accessible interfaces in React and Next.js, and connected them to backend cloud services for data, authentication and error handling.
+
+## Stack
+
+<img src="art/stack.svg" width="100%" alt="">
+
+**Languages:** C, C++, Java, Kotlin, Python, Go, JavaScript, TypeScript, SQL<br>
+**Web:** React, Next.js, Tailwind CSS, Node.js, Flask, MongoDB, HTML, CSS<br>
+**Platforms and tools:** Cloudflare, Vercel, Git, Linux, VS Code, Android Studio
+
+## Contact
+
+<a href="https://linkedin.com/in/mariusbaican"><img src="art/linkedin.svg" width="49%" alt="LinkedIn"></a> <a href="mailto:marius.baican18@gmail.com"><img src="art/email.svg" width="49%" alt="Email"></a>
