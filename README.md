@@ -11,7 +11,7 @@ I'm a Computer Science and Engineering student at POLITEHNICA Bucharest. I build
 
 <a href="https://github.com/BrickBot15996/brickbot-docs/tree/remake"><img src="art/brickdocs.svg" width="100%" alt="BrickDocs: learn to build a robot, one part at a time. Three meshing gears turn together."></a>
 
-**[BrickDocs](https://github.com/BrickBot15996/brickbot-docs/tree/remake)** teaches newcomers how a competition robot works. I'm rebuilding it around interactive lessons, where you turn the gears and take the robot apart yourself.<br>
+**[BrickDocs](https://github.com/BrickBot15996/brickbot-docs/tree/remake)** teaches newcomers how a competition robot works. I'm rebuilding it around interactive lessons, where you turn the gears and take the robot apart yourself. [See it in progress](https://dev.docs.brickbot.ro).<br>
 <sub>TypeScript, Astro, MDX</sub>
 
 ## Projects
