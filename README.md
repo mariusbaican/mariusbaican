@@ -28,7 +28,7 @@ I'm a Computer Science and Engineering student at POLITEHNICA Bucharest. I build
 
 ## Experience
 
-<img src="art/top10.svg" width="100%" alt="Top 10 of 8,000+ teams worldwide, and the team's first World Championship. A rank counts down from 8,000 to the top 10 next to BrickBot's robot on a turntable.">
+<img src="art/top10.svg" width="100%" alt="Top 10 of 8,000+ teams worldwide in the 2025-26 season. A rank counts down from 8,000 to the top 10 next to BrickBot's robot on a turntable.">
 
 **Robotics Team Mentor, BrickBot**, 2023 to present<br>
 I coached the team to its first World Championship qualification and a global top-10 finish out of 8,000+ teams. I also guide students through engineering, CAD and software architecture.

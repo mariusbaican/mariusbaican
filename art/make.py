@@ -331,7 +331,7 @@ def top10():
     line = f'fill="none" stroke="{BOT}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"'
     globe = 'M22 3a19 19 0 1 0 0 38a19 19 0 1 0 0-38zM22 3c-11 10-11 28 0 38c11-10 11-28 0-38zM3 22h38'
     trophy = 'M12 5h20v12a10 10 0 0 1-20 0zM12 9H4c0 8 3 12 9 12M32 9h8c0 8-3 12-9 12M22 27v8M13 39h18M16 39c0-3 3-4 6-4s6 1 6 4'
-    for y, icon, label in ((282, globe, 'of 8,000+ teams worldwide'), (346, trophy, 'First World Championship')):
+    for y, icon, label in ((282, globe, 'of 8,000+ teams worldwide'), (346, trophy, '2025-26 season')):
         body += f'<path transform="translate(58 {y})" d="{icon}" {line}/>' + anek(label, 122, y + 33, 31, BONE, 105, 700)
     save('top10', h, '#000', body + EDGE, css)
 
