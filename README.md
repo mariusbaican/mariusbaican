@@ -28,7 +28,7 @@ I'm a Computer Science and Engineering student at POLITEHNICA Bucharest. I build
 
 ## Experience
 
-<img src="art/top10.svg" width="100%" alt="Top 10 of 8,000+ teams worldwide, drawn as 8,000 dots with ten lit up.">
+<img src="art/top10.svg" width="100%" alt="Top 10 of 8,000+ teams worldwide, and the team's first World Championship. A rank counts down from 8,000 to the top 10 next to BrickBot's robot on a turntable.">
 
 **Robotics Team Mentor, BrickBot**, 2023 to present<br>
 I coached the team to its first World Championship qualification and a global top-10 finish out of 8,000+ teams. I also guide students through engineering, CAD and software architecture.
@@ -41,7 +41,7 @@ I built accessible interfaces in React and Next.js and connected them to backend
 <img src="art/stack.svg" width="100%" alt="">
 
 **Languages:** C, C++, Java, Kotlin, Python, Go, JavaScript, TypeScript, SQL<br>
-**Web:** React, Next.js, Tailwind CSS, Node.js, Flask, MongoDB, HTML, CSS<br>
+**Web:** React, Next.js, Astro, Tailwind CSS, Node.js, Flask, MongoDB, HTML, CSS<br>
 **Platforms and tools:** Cloudflare, Vercel, Git, Linux, VS Code, Android Studio
 
 ## Contact

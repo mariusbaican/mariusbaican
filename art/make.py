@@ -307,40 +307,57 @@ def agent():
     save('ai-agent', h, bg, body, css)
 
 
-# --- Top 10: exactly 8,000 dots, ten of them lit -------------------------------------------------------------
+# --- Top 10: the rank races down from 8,000 and lands, next to the robot that did it --------------------------
 def top10():
-    h, s = 400, 5.4
-    x0, y0 = 60, 140
-    body = (f'<defs><pattern id="d" x="{x0}" y="{y0}" width="{s}" height="{s}" patternUnits="userSpaceOnUse"><circle cx="{s / 2}" cy="{s / 2}" r="1.7" fill="{PALE}"/></pattern>'
-            f'<linearGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-            f'<mask id="m"><rect class="sw" x="-500" y="{y0}" width="500" height="{s * 40}" fill="url(#g)"/></mask></defs>'
-            f'<rect x="{x0}" y="{y0}" width="{s * 200}" height="{s * 40}" fill="url(#d)" opacity=".38"/>'
-            f'<rect x="{x0}" y="{y0}" width="{s * 200}" height="{s * 40}" fill="url(#d)" mask="url(#m)"/>')
-    for i in range(10):
-        x, y = x0 + s * (i + .5), y0 + s / 2
-        body += f'<circle class="t" cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{YELLOW}" style="transform-origin:{x:.1f}px {y:.1f}px;animation-delay:{i * .09:.2f}s"/>'
-    body += text('Top 10', x0, 108, 74, YELLOW, 125, 900) + text('of 8,000+ teams worldwide', 1140, 106, 36, PALE, 100, 700, 1)
-    css = ('.sw{animation:sw 5s ease-in-out infinite}@keyframes sw{to{transform:translateX(1750px)}}'
-           '.t{animation:t 2.4s ease-in-out infinite}@keyframes t{0%,60%,100%{transform:none}25%{transform:translateY(-7px) scale(1.25)}}')
-    save('top10', h, ROYAL, body, css)
+    h, dur, land = 480, 16, 11  # land: when the count stops, in % of the loop
+    film = json.loads((HERE / 'turntable.json').read_text())
+    data = base64.b64encode((HERE / 'turntable.webp').read_bytes()).decode()
+    fw, fh, cols, n = film['width'], film['height'], film['columns'], film['frames']
+    at = lambda i: f'translate({-(i % cols) * fw}px,{-(i // cols) * fh}px)'
+    css = f'.film{{transform:{at(0)};animation:film {dur / 2}s step-end infinite}}@keyframes film{{'
+    css += ''.join(f'{i / n * 100:.2f}%{{transform:{at(i)}}}' for i in range(n)) + '}'
+    body = (f'<g transform="translate(560 0) scale({640 / fw})"><svg width="{fw}" height="{fh}" viewBox="0 0 {fw} {fh}">'
+            f'<image class="film" width="{fw * cols}" height="{fh * -(-n // cols)}" href="data:image/webp;base64,{data}"/></svg></g>')
+    size = 520 / width('Top 10', 1, 125, 800, 'AnekLatin')
+    ranks = (8000, 7461, 6630, 5574, 4402, 3247, 2235, 1443, 879, 512, 287, 156, 84, 46, 27, 17, 12)
+    for i, rank in enumerate(ranks):
+        # each number stays a little longer than the last, so the count brakes
+        a, b = (land * (k / len(ranks)) ** 1.6 for k in (i, i + 1))
+        body += f'<g opacity="0" class="n{i}">{anek(f"{rank:,}", 54, 222, size, BONE)}</g>'
+        css += f'.n{i}{{animation:n{i} {dur}s step-end infinite}}@keyframes n{i}{{0%{{opacity:{int(i == 0)}}}{f"{a:.2f}%{{opacity:1}}" if i else ""}{b:.2f}%,100%{{opacity:0}}}}'
+    body += f'<g class="top">{anek("Top 10", 54, 222, size, BOT)}</g>'
+    css += (f'.top{{transform-origin:54px 222px;animation:top {dur}s infinite}}@keyframes top{{0%,{land - .01}%{{opacity:0;transform:scale(1.16)}}'
+            f'{land}%{{opacity:1;transform:scale(1.16);animation-timing-function:cubic-bezier(.16,1,.3,1)}}{land + 3}%,100%{{opacity:1;transform:none}}}}')
+    line = f'fill="none" stroke="{BOT}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"'
+    globe = 'M22 3a19 19 0 1 0 0 38a19 19 0 1 0 0-38zM22 3c-11 10-11 28 0 38c11-10 11-28 0-38zM3 22h38'
+    trophy = 'M12 5h20v12a10 10 0 0 1-20 0zM12 9H4c0 8 3 12 9 12M32 9h8c0 8-3 12-9 12M22 27v8M13 39h18M16 39c0-3 3-4 6-4s6 1 6 4'
+    for y, icon, label in ((282, globe, 'of 8,000+ teams worldwide'), (346, trophy, 'First World Championship')):
+        body += f'<path transform="translate(58 {y})" d="{icon}" {line}/>' + anek(label, 122, y + 33, 31, BONE, 105, 700)
+    save('top10', h, '#000', body + EDGE, css)
 
 
-# --- Stack: three rows drifting past each other -------------------------------------------------------------
+# --- Stack: a grid of logos; a wave lights each one up in its own colour ------------------------------------
 def stack():
-    ink, bg = '#160B3A', '#8A6BFF'
-    rows = (('C', 'C++', 'Java', 'Kotlin', 'Python', 'Go', 'JavaScript', 'TypeScript', 'SQL'),
-            ('React', 'Next.js', 'Tailwind CSS', 'Node.js', 'Flask', 'MongoDB', 'HTML', 'CSS'),
-            ('Cloudflare', 'Vercel', 'Git', 'Linux', 'VS Code', 'Android Studio'))
-    body, css = '', ''
-    for i, row in enumerate(rows):
-        x, strip = 0, ''
-        for j, name in enumerate(row):
-            strip += text(name, x, 0, 68, '#fff' if (i + j) % 3 == 0 else ink, 115, 900)
-            x += width(name, 68, 115, 900) + 62
-        a, b = (0, -x) if i != 1 else (-x, 0)
-        body += f'<g transform="translate(40 {108 + i * 100})"><g class="k{i}"><g id="k{i}">{strip}</g><use href="#k{i}" x="{x:.1f}"/><use href="#k{i}" x="{-x:.1f}"/></g></g>'
-        css += f'.k{i}{{animation:k{i} {x / 55:.0f}s linear infinite}}@keyframes k{i}{{from{{transform:translateX({a:.1f}px)}}to{{transform:translateX({b:.1f}px)}}}}'
-    save('stack', 370, bg, body, css)
+    ink, bg, dur = '#160B3A', '#8A6BFF', 7
+    x0, across, gap, tall = 48, 1104, 12, 128
+    lum = lambda c: sum(int(c[i:i + 2], 16) * k for i, k in ((1, .299), (3, .587), (5, .114)))
+    body, css = '', f'.lit{{animation:lit {dur}s ease-in-out infinite backwards}}@keyframes lit{{0%,30%,100%{{opacity:0}}6%,20%{{opacity:1}}}}'
+    y = 44
+    for r, (title, icons) in enumerate(json.loads((HERE / 'icons.json').read_text()).items()):
+        body += anek(title, x0, y + 26, 32, ink)
+        y += 46
+        wide = (across - gap * (len(icons) - 1)) / len(icons)
+        for i, icon in enumerate(icons):
+            x, k = x0 + i * (wide + gap), 56 / icon['box']
+            color = '#FFFFFF' if lum(icon['color']) < 25 else icon['color']  # black logos light up white
+            def tile(fill, on):
+                return (f'<rect x="{x:.1f}" y="{y}" width="{wide:.1f}" height="{tall}" rx="18" fill="{fill}"/>'
+                        f'<path transform="translate({x + wide / 2 - 28:.1f} {y + 18}) scale({k:.4f})" fill="{on}" fill-rule="evenodd" d="{icon["path"]}"/>'
+                        + anek(icon['name'], x + wide / 2, y + 108, 20, on, 88, 650, .5))
+            delay = (x + wide / 2) / W * 2.6 + r * .35
+            body += tile(ink, '#fff') + f'<g class="lit" style="animation-delay:{delay:.2f}s">{tile(color, ink if lum(color) > 120 else "#fff")}</g>'
+        y += tall + 26
+    save('stack', y + 18, bg, body, css)
 
 
 def button(name, label, bg, ink):
