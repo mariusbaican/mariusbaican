@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).parent
 W = 1200
-TURQUOISE, DEEP, ORANGE = '#1FD1CC', '#06303D', '#FF6A2B'
+ROYAL, PALE, YELLOW, ORANGE = '#2648D8', '#F3F6FF', '#FFD84D', '#FF6A2B'
 
 
 @cache
@@ -101,21 +101,21 @@ def hero():
         d = line(pts)
         pulse = ''
         if n % 6 == 2:
-            pulse = (f'<path class="p" d="{d}" pathLength="100" stroke="#FFF" stroke-width="6" '
+            pulse = (f'<path class="p" d="{d}" pathLength="100" stroke="{YELLOW}" stroke-width="6" '
                      f'style="animation-duration:{4 + n * 7 % 5}s;animation-delay:{2 + n * 5 % 7 * .6:.1f}s"/>')
         out += (f'<g transform="translate(0 {y})"><g class="r" style="animation-delay:{n * .035:.2f}s">'
                 f'<g class="s" style="animation-delay:{2.6 - n * .16:.2f}s">'
-                f'<path fill="{TURQUOISE}" stroke="none" d="{d}V{gap * 2}H0Z"/>'
-                f'<path stroke="#12A5A6" stroke-width="1.6" d="{d}"/>'
-                f'<path stroke="{DEEP}" stroke-width="5" d="{bright}"/>{pulse}</g></g></g>')
+                f'<path fill="{ROYAL}" stroke="none" d="{d}V{gap * 2}H0Z"/>'
+                f'<path stroke="#5B78F0" stroke-width="1.6" d="{d}"/>'
+                f'<path stroke="{PALE}" stroke-width="5" d="{bright}"/>{pulse}</g></g></g>')
     css = ('.r{animation:r 1.4s cubic-bezier(.2,.9,.25,1) both}@keyframes r{from{transform:scaleY(0)}}'
            '.s{animation:s 3.6s ease-in-out infinite alternate}@keyframes s{from{transform:scaleY(1.12)}to{transform:scaleY(.45)}}'
            '.p{stroke-dasharray:5 200;stroke-dashoffset:6;animation:p linear infinite both}@keyframes p{to{stroke-dashoffset:-101}}')
-    body = f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{out}</g><rect y="565" width="{W}" height="125" fill="{TURQUOISE}"/>'
-    body += text('Full-stack dev', 60, 622, 42, DEEP, 125, 800) + text('Robotics', 780, 622, 42, DEEP, 125, 800, .5)
-    body += text('CAD', 1140, 622, 42, DEEP, 125, 800, 1)
-    body += text('Open to internships, Bucharest or remote', 60, 664, 27, DEEP, 100, 700)
-    save('name', h, TURQUOISE, body, css)
+    body = f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{out}</g><rect y="565" width="{W}" height="125" fill="{ROYAL}"/>'
+    body += text('Full-stack dev', 60, 622, 42, PALE, 125, 800) + text('Robotics', 780, 622, 42, PALE, 125, 800, .5)
+    body += text('CAD', 1140, 622, 42, PALE, 125, 800, 1)
+    body += text('Open to internships, Bucharest or remote', 60, 664, 27, YELLOW, 100, 700)
+    save('name', h, ROYAL, body, css)
 
 
 # --- Pallow: friends settling on the sofa ---------------------------------------------------------
@@ -287,18 +287,18 @@ def agent():
 def top10():
     h, s = 400, 5.4
     x0, y0 = 60, 140
-    body = (f'<defs><pattern id="d" x="{x0}" y="{y0}" width="{s}" height="{s}" patternUnits="userSpaceOnUse"><circle cx="{s / 2}" cy="{s / 2}" r="1.7" fill="{DEEP}"/></pattern>'
+    body = (f'<defs><pattern id="d" x="{x0}" y="{y0}" width="{s}" height="{s}" patternUnits="userSpaceOnUse"><circle cx="{s / 2}" cy="{s / 2}" r="1.7" fill="{PALE}"/></pattern>'
             f'<linearGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
             f'<mask id="m"><rect class="sw" x="-500" y="{y0}" width="500" height="{s * 40}" fill="url(#g)"/></mask></defs>'
             f'<rect x="{x0}" y="{y0}" width="{s * 200}" height="{s * 40}" fill="url(#d)" opacity=".38"/>'
             f'<rect x="{x0}" y="{y0}" width="{s * 200}" height="{s * 40}" fill="url(#d)" mask="url(#m)"/>')
     for i in range(10):
         x, y = x0 + s * (i + .5), y0 + s / 2
-        body += f'<circle class="t" cx="{x:.1f}" cy="{y:.1f}" r="3" fill="#FFF" style="transform-origin:{x:.1f}px {y:.1f}px;animation-delay:{i * .09:.2f}s"/>'
-    body += text('Top 10', x0, 108, 74, DEEP, 125, 900) + text('of 8,000+ teams worldwide', 1140, 106, 36, DEEP, 100, 700, 1)
+        body += f'<circle class="t" cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{YELLOW}" style="transform-origin:{x:.1f}px {y:.1f}px;animation-delay:{i * .09:.2f}s"/>'
+    body += text('Top 10', x0, 108, 74, YELLOW, 125, 900) + text('of 8,000+ teams worldwide', 1140, 106, 36, PALE, 100, 700, 1)
     css = ('.sw{animation:sw 5s ease-in-out infinite}@keyframes sw{to{transform:translateX(1750px)}}'
            '.t{animation:t 2.4s ease-in-out infinite}@keyframes t{0%,60%,100%{transform:none}25%{transform:translateY(-7px) scale(1.25)}}')
-    save('top10', h, TURQUOISE, body, css)
+    save('top10', h, ROYAL, body, css)
 
 
 # --- Stack: three rows drifting past each other -------------------------------------------------------------
