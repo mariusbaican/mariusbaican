@@ -259,42 +259,31 @@ def brickweb():
 
 # --- Quickstart: a robot runs its commands, and the lanes below the title show the same schedule ----------
 def quickstart():
-    h, ink, cream = 440, '#2B0F04', '#FFF1E6'
-    t, dur = '0;.35;.45;.8;1', '9s'
-    path = 'M660 330C760 390 1040 400 1090 300C1130 200 1040 190 960 230C860 280 800 220 760 160C700 70 560 270 660 330Z'
-    body = f'<rect x="590" y="22" width="560" height="396" rx="14" fill="#E2470F"/>'
-    body += ''.join(f'<path d="M{590 + i * 93.3:.1f} 22V418" stroke="{ORANGE}" stroke-width="4"/>' for i in range(1, 6))
-    body += ''.join(f'<path d="M590 {22 + i * 99}H1150" stroke="{ORANGE}" stroke-width="4"/>' for i in range(1, 4))
-    body += f'<path d="{path}" fill="none" stroke="{cream}" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>'
-    body += f'<path d="M590 22h110l-110 110z" fill="{cream}"/>'
-    def robot(inner):
-        wheels = ''.join(f'<rect x="{x}" y="{y}" width="26" height="14" rx="4" fill="{ink}"/>' for x in (-36, 10) for y in (-41, 27))
-        return (f'<g>{wheels}<rect x="-38" y="-30" width="76" height="60" rx="10" fill="{cream}"/>'
-                f'<path d="M38-20h12v40H38z" fill="{ink}"/><circle r="18" fill="none" stroke="{ink}" stroke-width="4"/>{inner}</g>')
-    ball = '<circle r="13" fill="#7C3AED"/>'
-    # B, where the robot stops to collect, is the point 43% along the path
-    motion = (f'<animateMotion dur="{dur}" repeatCount="indefinite" rotate="auto" path="{path}" calcMode="spline" '
-              f'keyTimes="{t}" keyPoints="0;.43;.43;1;1" keySplines=".45 0 .3 1;0 0 1 1;.45 0 .3 1;0 0 1 1"/>')
-    held = (f'<g opacity="0">{ball}<animate attributeName="opacity" dur="{dur}" repeatCount="indefinite" '
-            f'calcMode="discrete" keyTimes="0;.41;.84" values="0;1;0"/></g>')
-    body += (f'<g class="moving"><g>{ball}<animateMotion dur="{dur}" repeatCount="indefinite" path="{path}" calcMode="linear" keyTimes="0;1" keyPoints=".475;.475"/>'
-             f'<animate attributeName="opacity" dur="{dur}" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.41" values="1;0"/></g>{robot(motion + held)}'
-             f'<g opacity="0">{ball}<animateMotion dur="{dur}" repeatCount="indefinite" path="M660 330Q600 190 620 54" calcMode="linear" keyTimes="0;.84;.93;1" keyPoints="0;0;1;1"/>'
-             f'<animate attributeName="opacity" dur="{dur}" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.84;.93" values="0;1;0"/></g></g>'
-             f'<g class="still" transform="translate(660 330) rotate(31)">{robot(ball)}</g>')
-    body += text('Quickstart', 60, 130, 60, ink, 125, 900)
+    h, film = 600, json.loads((HERE / 'quickstart-film.json').read_text())
+    data = base64.b64encode((HERE / 'quickstart-film.webp').read_bytes()).decode()
+    fw, fh, cols, frames, length = film['width'], film['height'], film['columns'], film['frames'], film['length']
+    dur, rows = length / 30, -(-len(frames) // cols)
+    at = lambda i: f'translate({-(i % cols) * fw}px,{-(i // cols) * fh}px)'
+    css = f'.film{{transform:{at(frames.index(film["still"]))};animation:film {dur}s step-end infinite}}@keyframes film{{'
+    css += ''.join(f'{f / length * 100:.2f}%{{transform:{at(i)}}}' for i, f in enumerate(frames)) + '}'
+    body = (f'<g transform="translate(560 0) scale({640 / fw})"><svg width="{fw}" height="{fh}" viewBox="0 0 {fw} {fh}">'
+            f'<image class="film" width="{fw * cols}" height="{fh * rows}" href="data:image/webp;base64,{data}"/></svg></g>')
+    body += '<path d="M552 0h16v520h-16z"/>'  # hides the hairline along the film's edge
+    body += anek('Quickstart', 58, 122, 72, BOT)
     for i, s in enumerate(('The framework our', 'robots start from')):
-        body += text(s, 60, 186 + i * 40, 33, ink, 100, 700)
-    lanes = (('Drive', ((0, .35), (.45, .8))), ('Intake', ((.3, .45),)), ('Shoot', ((.7, .95),)))
-    x0, span = 185, 340
-    for i, (name, bars) in enumerate(lanes):
-        y = 268 + i * 46
-        body += text(name, 60, y + 25, 26, ink, 100, 800)
-        body += f'<rect x="{x0}" y="{y}" width="{span}" height="34" rx="8" fill="#E2470F"/>'
-        body += ''.join(f'<rect x="{x0 + a * span:.0f}" y="{y}" width="{(b - a) * span:.0f}" height="34" rx="8" fill="{cream}"/>' for a, b in bars)
-    body += (f'<path class="moving" d="M{x0} 258V404" stroke="{ink}" stroke-width="6" stroke-linecap="round">'
-             f'<animateTransform attributeName="transform" type="translate" dur="{dur}" repeatCount="indefinite" from="0 0" to="{span} 0"/></path>')
-    save('quickstart', h, ORANGE, body)
+        body += anek(s, 58, 184 + i * 42, 33, BONE)
+    # when each command runs, in frames, from the simulation behind the film
+    x0, span = 196, 318
+    for i, (name, bars) in enumerate(film['lanes'].items()):
+        y = 330 + i * 62
+        body += anek(name, 58, y + 30, 28, BONE, 110, 700) + f'<rect x="{x0}" y="{y}" width="{span}" height="42" rx="10" fill="#1D1C18"/>'
+        for a, b in bars:
+            box = f'x="{x0 + a / length * span:.1f}" y="{y}" width="{(b - a) / length * span:.1f}" height="42" rx="10"'
+            body += f'<rect {box} fill="{BURGUNDY}"/><rect {box} fill="{BOT}" class="l{i}{a}"/>'
+            css += f'.l{i}{a}{{animation:l{i}{a} {dur}s step-end infinite}}@keyframes l{i}{a}{{0%{{opacity:0}}{a / length * 100:.2f}%{{opacity:1}}{b / length * 100:.2f}%,100%{{opacity:0}}}}'
+    css += f'.head{{animation:head {dur}s linear infinite}}@keyframes head{{to{{transform:translateX({span}px)}}}}'
+    body += f'<path class="moving head" d="M{x0} 314V512" stroke="{BONE}" stroke-width="5" stroke-linecap="round"/>'
+    save('quickstart', h, '#000', body + EDGE.replace('height="477"', f'height="{h - 3}"'), css)
 
 
 # --- AI agent: the think, act, read loop, calling its four real tools --------------------------------------

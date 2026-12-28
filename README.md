@@ -21,7 +21,7 @@ I'm a Computer Science and Engineering student at POLITEHNICA Bucharest. I build
 **[brick-web](https://github.com/BrickBot15996/brick-web)** is the web platform for BrickBot, the robotics team I mentor. It covers the public site, links page, CMS, parts inventory and accounts. Members use one login for all the team's apps, and the database enforces what each of them is allowed to do. The site also takes card donations. [See it live](https://dev.brickbot.ro/en/).<br>
 <sub>TypeScript, Astro, React, Tailwind CSS, Supabase, Cloudflare, Stripe</sub>
 
-<a href="https://github.com/BrickBot15996/new_quickstart"><img src="art/quickstart.svg" width="100%" alt="Quickstart: the framework our robots start from. A robot drives a path, collects a ball and shoots it, while a timeline shows its Drive, Intake and Shoot commands."></a>
+<a href="https://github.com/BrickBot15996/new_quickstart"><img src="art/quickstart.svg" width="100%" alt="Quickstart: the framework our robots start from. BrickBot's robot drives along a planned path, opens the gate, takes in three balls and shoots them into the blue goal while it brakes. A timeline shows its Drive, Intake and Shoot commands."></a>
 
 **[Quickstart](https://github.com/BrickBot15996/new_quickstart)** is a framework for FTC robots. You describe the robot as subsystems and what it does as commands, which can run in sequence, in parallel or on a condition. Motor control, motion profiles, localization and path following are built in. You can also record a driver's run and replay it as an autonomous one.<br>
 <sub>Kotlin, Java</sub>
