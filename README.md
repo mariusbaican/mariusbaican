@@ -9,7 +9,7 @@ I'm a Computer Science and Engineering student at POLITEHNICA Bucharest. I build
 **[Pallow](https://github.com/mariusbaican/pallow)** is a mobile app, still in development. Tell it what's new with a friend, typed or out loud. It uses AI to pick out what's worth keeping, you check the list, and what you keep is stored on your phone.<br>
 <sub>TypeScript, Expo, React Native, SQLite, Cloudflare</sub>
 
-<a href="https://github.com/BrickBot15996/brickbot-docs/tree/remake"><img src="art/brickdocs.svg" width="100%" alt="BrickDocs: learn to build a robot, one part at a time. Three meshing gears turn together."></a>
+<a href="https://github.com/BrickBot15996/brickbot-docs/tree/remake"><img src="art/brickdocs.svg" width="100%" alt="BrickDocs: everything BrickBot knows. A competition robot builds itself step by step: sketch, extrude, pockets, drivetrain, intake, turret and shooter, finished robot."></a>
 
 **[BrickDocs](https://github.com/BrickBot15996/brickbot-docs/tree/remake)** teaches newcomers how a competition robot works. I'm rebuilding it around interactive lessons, where you turn the gears and take the robot apart yourself. [See it in progress](https://dev.docs.brickbot.ro).<br>
 <sub>TypeScript, Astro, MDX</sub>

@@ -2,7 +2,10 @@
 
 GitHub shows SVGs as images: no scripts, no web fonts. So text becomes outlines and motion is CSS or SMIL.
 """
+import base64
+import json
 import math
+import re
 import xml.etree.ElementTree as ET
 from functools import cache
 from io import BytesIO
@@ -21,21 +24,21 @@ ROYAL, PALE, YELLOW, ORANGE = '#2648D8', '#F3F6FF', '#FFD84D', '#FF6A2B'
 
 
 @cache
-def font(wdth, wght):
-    f = instantiateVariableFont(TTFont(HERE / 'Anybody.ttf'), {'wdth': wdth, 'wght': wght})
+def font(wdth, wght, face='Anybody'):
+    f = instantiateVariableFont(TTFont(HERE / f'{face}.ttf'), {'wdth': wdth, 'wght': wght})
     return f, f.getGlyphSet(), f.getBestCmap()
 
 
-def width(s, size, wdth=100, wght=700):
-    f, _, cmap = font(wdth, wght)
+def width(s, size, wdth=100, wght=700, face='Anybody'):
+    f, _, cmap = font(wdth, wght, face)
     return sum(f['hmtx'][cmap[ord(c)]][0] for c in s) * size / f['head'].unitsPerEm
 
 
-def text(s, x, y, size, fill, wdth=100, wght=700, anchor=0.0, extra=''):
+def text(s, x, y, size, fill, wdth=100, wght=700, anchor=0.0, extra='', face='Anybody'):
     """Outlined text. anchor: 0 left, 0.5 middle, 1 right."""
-    f, glyphs, cmap = font(wdth, wght)
+    f, glyphs, cmap = font(wdth, wght, face)
     k = size / f['head'].unitsPerEm
-    x -= width(s, size, wdth, wght) * anchor
+    x -= width(s, size, wdth, wght, face) * anchor
     pen = SVGPathPen(glyphs, ntos=lambda v: f'{v:.1f}'.rstrip('0').rstrip('.'))
     for c in s:
         g = cmap[ord(c)]
@@ -157,69 +160,101 @@ def pallow():
     save('pallow', h, '#FFD65C', body, css)
 
 
-# --- BrickDocs: gears that really mesh --------------------------------------------------------------
+# --- BrickBot's own look, shared by the next two: black, its exact yellow, burgundy, Anek Latin -------------
+BOT, BONE, BURGUNDY = '#FFEC17', '#F4F1E8', '#6E0F2A'
+EDGE = f'<rect x="1.5" y="1.5" width="{W - 3}" height="477" rx="26.5" fill="none" stroke="#38362F" stroke-width="3"/>'
+
+
+def anek(s, x, y, size, fill, wdth=125, wght=800, anchor=0.0, extra=''):
+    return text(s, x, y, size, fill, wdth, wght, anchor, extra, 'AnekLatin')
+
+
+# --- BrickDocs: its home page, where the robot builds itself from a CAD feature list ----------------------
 def brickdocs():
-    h, ink, m = 440, '#0E2350', 9.4  # m: gear module, so radius = m * teeth / 2
-    def gear(cx, cy, n, phase, color, direction, holes):
-        r, pts = m * n / 2, []
-        for i in range(n):
-            for off, rad in ((-.29, r - m * 1.15), (-.15, r + m * .9), (.15, r + m * .9), (.29, r - m * 1.15)):
-                a = phase + (i + off) * 2 * math.pi / n
-                pts.append(f'{rad * math.cos(a):.1f} {rad * math.sin(a):.1f}')
-        inner = ''.join(f'<circle cx="{r * .56 * math.cos(a):.1f}" cy="{r * .56 * math.sin(a):.1f}" r="{r * .17:.1f}" fill="#8AB8FF"/>'
-                        for a in (2 * math.pi * k / holes for k in range(holes)))
-        hexa = ' '.join(f'{12 * math.cos(k * math.pi / 3):.1f},{12 * math.sin(k * math.pi / 3):.1f}' for k in range(6))
-        return (f'<g transform="translate({cx:.1f} {cy:.1f})"><g stroke="{ink}" stroke-width="5" stroke-linejoin="round" '
-                f'style="animation:{direction} {n * .75}s linear infinite"><path d="M{"L".join(pts)}Z" fill="{color}"/>{inner}'
-                f'<circle r="{max(20, r * .24):.1f}" fill="{color}"/><polygon points="{hexa}" fill="#8AB8FF"/></g></g>')
-    def mesh(phase_a, na, nb, angle):
-        a = (angle - phase_a) * na / (2 * math.pi)
-        return angle + math.pi - (.5 - a) * 2 * math.pi / nb
-    body = ''.join(f'<path d="M{x} 0V{h}" stroke="#7AAAF5" stroke-width="2"/>' for x in range(20, W, 40))
-    body += ''.join(f'<path d="M0 {y}H{W}" stroke="#7AAAF5" stroke-width="2"/>' for y in range(20, h, 40))
-    ax, ay, na, nb, nc = 712, 262, 28, 14, 22
-    t1, t2 = math.radians(-32), math.radians(28)
-    r1, r2 = m * (na + nb) / 2, m * (nb + nc) / 2
-    bx, by = ax + r1 * math.cos(t1), ay + r1 * math.sin(t1)
-    cx, cy = bx + r2 * math.cos(t2), by + r2 * math.sin(t2)
-    pb = mesh(0, na, nb, t1)
-    pc = mesh(pb, nb, nc, t2)
-    body += gear(cx, cy, nc, pc, '#FF5D73', 'cw', 5) + gear(ax, ay, na, 0, '#F4F7FF', 'cw', 6) + gear(bx, by, nb, pb, '#FFD84D', 'ccw', 3)
-    body += text('BrickDocs', 60, 150, 62, ink, 125, 900)
-    for i, s in enumerate(('Learn to build', 'a robot, one part', 'at a time')):
-        body += text(s, 60, 222 + i * 44, 36, ink, 100, 700)
-    save('brickdocs', h, '#8AB8FF', body, '@keyframes cw{to{transform:rotate(360deg)}}@keyframes ccw{to{transform:rotate(-360deg)}}')
+    h, dur = 480, 13.5
+    film = json.loads((HERE / 'robot-film.json').read_text())
+    data = base64.b64encode((HERE / 'robot-film.webp').read_bytes()).decode()
+    fw, fh, cols, frames = film['width'], film['height'], film['columns'], film['frames']
+    k = 640 / fw
+    share = lambda f: 4 + f / film['length'] * 78  # rests on the sketch, plays, then rests on the robot
+    at = lambda i: f'translate({-(i % cols) * fw}px,{-(i // cols) * fh}px)'
+    last, rows = len(frames) - 1, -(-len(frames) // cols)
+    css = f'.film{{transform:{at(last)};animation:film {dur}s step-end infinite}}@keyframes film{{'
+    css += f'0%{{transform:{at(0)}}}' + ''.join(f'{share(f):.2f}%{{transform:{at(i)}}}' for i, f in enumerate(frames)) + '}'
+    body = (f'<g transform="translate(566 0) scale({k})"><svg width="{fw}" height="{fh}" viewBox="0 0 {fw} {fh}">'
+            f'<image class="film" width="{fw * cols}" height="{fh * rows}" href="data:image/webp;base64,{data}"/></svg></g>')
+    body += f'<path d="M80 62l22 12.7v25.4L80 112.8 58 100.1V74.7z" fill="none" stroke="{BONE}" stroke-width="6.5"/>'
+    body += anek('BrickDocs', 120, 108, 60, BONE)
+    body += anek('Everything', 58, 166, 33, BONE) + anek('BrickBot knows.', 58 + width('Everything ', 33, 125, 800, 'AnekLatin'), 166, 33, BOT)
+    steps = ('Sketch', 'Extrude', 'Pockets', 'Drivetrain', 'Intake', 'Turret and shooter', 'Finished robot')
+    ends = (0, 44, 98, 176, 220, 260, 290)  # the frames where each step is done, from the BrickDocs home page
+    starts = [0] + [share(f) for f in ends[:-1]]
+    y0, gap = 226, 36
+    bar = ''
+    for i, step in enumerate(steps):
+        a, b = starts[i], starts[i + 1] if i < 6 else 100
+        body += anek(step, 78, y0 + i * gap, 25, BOT if i == 6 else BONE, 110, 650, 0, f'class="s{i}"')
+        css += (f'.s{i}{{animation:s{i} {dur}s step-end infinite}}@keyframes s{i}{{0%{{fill:{BOT if i == 0 else "#5C5A53"}}}'
+                f'{a:.2f}%{{fill:{BOT}}}' + (f'{b:.2f}%,100%{{fill:{BONE}}}' if i < 6 else '') + '}')
+        bar += f'{a:.2f}%{{transform:translateY({(max(i - 1, 0) - 6) * gap}px)}}{a + 2.5:.2f}%{{transform:translateY({(i - 6) * gap}px)}}'
+    y = y0 + 6 * gap + 13
+    css += f'.bar{{animation:bar {dur}s cubic-bezier(.16,1,.3,1) infinite}}@keyframes bar{{{bar}100%{{transform:none}}}}'
+    body += (f'<g class="bar"><path d="M58 {y}H400" stroke="{BOT}" stroke-width="4"/><rect x="378" y="{y - 10}" width="42" height="20" rx="8" fill="{BOT}"/>'
+             f'<path d="M390 {y - 3}h18M390 {y + 3}h18" stroke="#000" stroke-width="2.5"/></g>')
+    save('brickdocs', h, '#000', body + EDGE, css)
 
 
-# --- brick-web: the CMS, stock and auth apps write to one database, the public sites read from it --------
+# --- brick-web: the team's apps write to one database, the public sites read it; BrickBot's field tape below --
 def brickweb():
-    h, ink, pale = 440, '#3A0716', '#FFE3E8'
-    def window(name, x, y, cls=''):
-        return (f'<g class="{cls}" style="transform-origin:{x + 85}px {y + 46}px"><rect x="{x}" y="{y}" width="170" height="92" rx="12" fill="{pale}"/>'
-                f'<path d="M{x} {y + 26}v-14a12 12 0 0 1 12-12h146a12 12 0 0 1 12 12v14z" fill="{ink}"/>'
-                + ''.join(f'<circle cx="{x + 16 + i * 15}" cy="{y + 13}" r="4" fill="#FF8DA3"/>' for i in range(3))
-                + text(name, x + 85, y + 69, 28, ink, 100, 800, .5) + '</g>')
-    ins = [(y, f'M700 {y}C770 {y} 750 220 822 220') for y in (90, 220, 350)]
-    outs = [(y, f'M918 220C980 220 960 {y} 990 {y}') for y in (150, 290)]
-    body = ''.join(f'<path d="{d}" fill="none" stroke="#F0708C" stroke-width="5"/>' for _, d in ins + outs)
+    h = 480
+    mark = ''.join(re.findall(r'<(?:path|polygon|rect)[^>]*/>', (HERE / 'brickbot-wordmark.svg').read_text())).replace(' class="cls-1"', '')
+    def board(name, x, y, cls=''):
+        return (f'<g class="{cls}" style="transform-origin:{x + 88}px {y + 42}px"><rect x="{x}" y="{y}" width="176" height="84" rx="18" fill="#1C1B18" stroke="#45433B" stroke-width="2.5"/>'
+                f'{anek(name, x + 88, y + 52, 29, BONE, 118, 750, .5)}</g>')
+    ins = [(y, f'M690 {y}C770 {y} 750 184 818 184') for y in (68, 184, 300)]
+    outs = [(y, f'M922 184C985 184 950 {y} 990 {y}') for y in (116, 252)]
+    body = (f'<defs><g id="mark">{mark}</g><radialGradient id="glow"><stop stop-color="{BOT}" stop-opacity=".55"/><stop offset="1" stop-color="{BOT}" stop-opacity="0"/></radialGradient></defs>'
+            f'<circle class="glow" cx="870" cy="184" r="150" fill="url(#glow)" opacity=".5"/>')
     for i, (_, d) in enumerate(ins + outs):
-        body += f'<path class="{"i" if i < 3 else "o"}" d="{d}" pathLength="100" fill="none" stroke="#FFD84D" stroke-width="11" stroke-linecap="round"/>'
+        cls = 'i' if i < 3 else 'o'
+        body += (f'<path d="{d}" fill="none" stroke="#5C5A53" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 13"/>'
+                 f'<path class="{cls}" d="{d}" pathLength="100" fill="none" stroke="{BOT}" stroke-width="12" stroke-linecap="round"/>'
+                 f'<path class="{cls}" d="{d}" pathLength="100" fill="none" stroke="#FFFBD6" stroke-width="5" stroke-linecap="round"/>')
     for name, (y, _) in zip(('Auth', 'CMS', 'Stock'), ins):
-        body += window(name, 530, y - 46)
+        body += board(name, 514, y - 42)
     for name, (y, _) in zip(('Website', 'Links'), outs):
-        body += window(name, 990, y - 46, 'w')
-    body += (f'<g class="db" style="transform-origin:870px 220px"><path d="M818 168v104c0 34 104 34 104 0V168z" fill="#FFD84D"/>'
-             f'<ellipse cx="870" cy="168" rx="52" ry="22" fill="#FFF0B0"/>'
-             f'<path d="M818 203c0 30 104 30 104 0M818 238c0 30 104 30 104 0" fill="none" stroke="{ink}" stroke-width="5"/></g>')
-    body += text('brick-web', 60, 150, 56, '#fff', 125, 900)
-    for i, s in enumerate(('A robotics team', 'runs on this')):
-        body += text(s, 60, 222 + i * 44, 36, pale, 100, 700)
-    css = ('.i,.o{stroke-dasharray:12 200;stroke-dashoffset:14}.i{animation:i 3.6s infinite both}.o{animation:o 3.6s infinite both}'
-           '@keyframes i{0%{stroke-dashoffset:14;animation-timing-function:ease-in}36%,100%{stroke-dashoffset:-102}}'
-           '@keyframes o{0%,46%{stroke-dashoffset:14;animation-timing-function:ease-out}76%,100%{stroke-dashoffset:-102}}'
-           '.db{animation:d 3.6s infinite both}@keyframes d{0%,33%,54%,100%{transform:none}41%{transform:scale(1.12)}}'
-           '.w{animation:w 3.6s infinite both}@keyframes w{0%,68%,92%,100%{transform:none}76%{transform:scale(1.09)}}')
-    save('brick-web', h, '#C21F45', body, css)
+        body += board(name, 990, y - 42, 'w')
+    body += (f'<g class="db" style="transform-origin:870px 184px"><path d="M816 134v100c0 34 108 34 108 0V134z" fill="{BOT}"/>'
+             f'<ellipse cx="870" cy="134" rx="54" ry="21" fill="#FFFBD6"/><path d="M884 164l-36 44h20l-10 38 38-48h-21z" fill="#000"/></g>')
+    body += anek('brick-', 58, 150, 66, BONE) + anek('web', 58 + width('brick-', 66, 125, 800, 'AnekLatin'), 150, 66, BOT)
+    body += anek('A robotics team', 58, 208, 35, BONE, 115, 700) + anek('runs on this', 58, 250, 35, BONE, 115, 700)
+
+    def tape(cls, y, tilt, fill, items, secs, back):
+        x, strip = 0, ''
+        for item in items * 2:
+            if item == 'BRICKBOT':
+                strip += f'<use href="#mark" transform="translate({x:.0f} -33) scale(.17)" fill="{BOT}"/>'
+                x += 1115 * .17 + 44
+            else:
+                strip += anek(item, x, 0, 30, BOT if back else '#000', 118, 750)
+                x += width(item, 30, 118, 750, 'AnekLatin') + 44
+                if not back:
+                    strip += f'<path d="M{x - 18:.0f}-27l-13 16h8l-4 14 14-18h-8z" fill="{BURGUNDY}"/>'
+                    x += 18
+        a, b = (-x / 2, 0) if back else (0, -x / 2)
+        return (f'<g transform="translate(600 {y}) rotate({tilt})"><rect x="-660" y="-27" width="1320" height="54" fill="{fill}"/>'
+                f'<g transform="translate(-660 10)"><g class="{cls}">{strip}</g></g></g>',
+                f'.{cls}{{animation:{cls} {secs}s linear infinite}}@keyframes {cls}{{from{{transform:translateX({a:.1f}px)}}to{{transform:translateX({b:.1f}px)}}}}')
+    back, css1 = tape('tb', 404, 3.2, BURGUNDY, ['BRICKBOT', '#15996'] * 5, 44, True)
+    front, css2 = tape('tf', 432, -1.2, BOT, ['One login', 'Five apps', 'Permissions in the database', 'English and Romanian', 'Card donations'], 34, False)
+    css = css1 + css2 + (
+        '.i,.o{stroke-dasharray:12 200;stroke-dashoffset:14}.i{animation:i 3.6s infinite both}.o{animation:o 3.6s infinite both}'
+        '@keyframes i{0%{stroke-dashoffset:14;animation-timing-function:ease-in}36%,100%{stroke-dashoffset:-102}}'
+        '@keyframes o{0%,46%{stroke-dashoffset:14;animation-timing-function:ease-out}76%,100%{stroke-dashoffset:-102}}'
+        '.db{animation:d 3.6s infinite both}@keyframes d{0%,33%,54%,100%{transform:none}41%{transform:scale(1.1)}}'
+        '.glow{animation:g 3.6s infinite both}@keyframes g{0%,32%{opacity:.25}41%{opacity:1}80%,100%{opacity:.25}}'
+        '.w{animation:w 3.6s infinite both}@keyframes w{0%,68%,92%,100%{transform:none}76%{transform:scale(1.07)}}')
+    save('brick-web', h, '#000', body + back + front + EDGE, css)
 
 
 # --- Quickstart: a robot runs its commands, and the lanes below the title show the same schedule ----------
