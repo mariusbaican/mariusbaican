@@ -1,29 +1,29 @@
 <img src="art/name.svg" width="100%" alt="Marius Baican. Full-stack dev, robotics, CAD. Open to internships, Bucharest or remote.">
 
-I'm a Computer Science and Engineering student at POLITEHNICA Bucharest. I build web platforms from the database to the interface, and I mentor a robotics team. I also watch a lot of Formula 1.
+I'm a Computer Science and Engineering student at POLITEHNICA Bucharest. I build web platforms, from the database to the interface, and mentor a robotics team. I also watch a lot of Formula 1.
 
 ## Now
 
 <a href="https://github.com/mariusbaican/pallow"><img src="art/pallow.svg" width="100%" alt="Pallow: remember the little things about your friends. Cushions named after friends land on a sofa."></a>
 
-**[Pallow](https://github.com/mariusbaican/pallow)** is a mobile app, still in development. Tell it what's new with a friend, typed or out loud. It uses AI to pick out what's worth keeping, you check the list, and what you keep is stored on your phone.<br>
+**[Pallow](https://github.com/mariusbaican/pallow)** is a mobile app for remembering what's going on with your friends. Type or say what's new with someone, and AI picks out what's worth keeping. You check the list before anything is saved to your phone. It's still in development.<br>
 <sub>TypeScript, Expo, React Native, SQLite, Cloudflare</sub>
 
 <a href="https://github.com/BrickBot15996/brickbot-docs/tree/remake"><img src="art/brickdocs.svg" width="100%" alt="BrickDocs: everything BrickBot knows. A competition robot builds itself step by step: sketch, extrude, pockets, drivetrain, intake, turret and shooter, finished robot."></a>
 
-**[BrickDocs](https://github.com/BrickBot15996/brickbot-docs/tree/remake)** teaches newcomers how a competition robot works. I'm rebuilding it around interactive lessons, where you turn the gears and take the robot apart yourself. [See it in progress](https://dev.docs.brickbot.ro).<br>
+**[BrickDocs](https://github.com/BrickBot15996/brickbot-docs/tree/remake)** teaches newcomers how a competition robot works. I'm rebuilding it with interactive lessons, so you get to turn the gears and take the robot apart yourself. [See it in progress](https://dev.docs.brickbot.ro).<br>
 <sub>TypeScript, Astro, MDX</sub>
 
 ## Projects
 
 <a href="https://github.com/BrickBot15996/brick-web"><img src="art/brick-web.svg" width="100%" alt="brick-web: a robotics team runs on this. The Auth, CMS and Stock apps feed one database, which feeds the Website and Links apps."></a>
 
-**[brick-web](https://github.com/BrickBot15996/brick-web)** is BrickBot's whole web platform: public site, links page, CMS, parts inventory and accounts. One login covers the team's apps, the database itself enforces each member's permissions, and the site takes card donations. [See it live](https://dev.brickbot.ro/en/).<br>
+**[brick-web](https://github.com/BrickBot15996/brick-web)** is the web platform for BrickBot, the robotics team I mentor. It covers the public site, links page, CMS, parts inventory and accounts. Members use one login for all the team's apps, and the database enforces what each of them is allowed to do. The site also takes card donations. [See it live](https://dev.brickbot.ro/en/).<br>
 <sub>TypeScript, Astro, React, Tailwind CSS, Supabase, Cloudflare, Stripe</sub>
 
 <a href="https://github.com/BrickBot15996/new_quickstart"><img src="art/quickstart.svg" width="100%" alt="Quickstart: the framework our robots start from. A robot drives a path, collects a ball and shoots it, while a timeline shows its Drive, Intake and Shoot commands."></a>
 
-**[Quickstart](https://github.com/BrickBot15996/new_quickstart)** is an FTC robot framework. You describe the robot as subsystems and its behaviour as commands, which run in sequence, in parallel or on a condition. It also handles motor control, motion profiles, localization and path following, and it can record a driver's run and replay it as an autonomous one.<br>
+**[Quickstart](https://github.com/BrickBot15996/new_quickstart)** is a framework for FTC robots. You describe the robot as subsystems and what it does as commands, which can run in sequence, in parallel or on a condition. Motor control, motion profiles, localization and path following are built in. You can also record a driver's run and replay it as an autonomous one.<br>
 <sub>Kotlin, Java</sub>
 
 ## Experience
@@ -31,10 +31,10 @@ I'm a Computer Science and Engineering student at POLITEHNICA Bucharest. I build
 <img src="art/top10.svg" width="100%" alt="Top 10 of 8,000+ teams worldwide, drawn as 8,000 dots with ten lit up.">
 
 **Robotics Team Mentor, BrickBot**, 2023 to present<br>
-Coached the team to its first World Championship qualification and a global top-10 finish out of 8,000+ teams. I guide students through engineering, CAD and software architecture.
+I coached the team to its first World Championship qualification and a global top-10 finish out of 8,000+ teams. I also guide students through engineering, CAD and software architecture.
 
 **Web Development Intern, Euronews Romania**, June to September 2026<br>
-Built accessible interfaces in React and Next.js, and connected them to backend cloud services for data, authentication and error handling.
+I built accessible interfaces in React and Next.js and connected them to backend cloud services for data, authentication and error handling.
 
 ## Stack
 
