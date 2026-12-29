@@ -18,7 +18,7 @@ I'm a Computer Science and Engineering student at POLITEHNICA Bucharest. I build
 
 <a href="https://github.com/BrickBot15996/brick-web"><img src="art/brick-web.svg" width="100%" alt="brick-web: a robotics team runs on this. The Auth, CMS and Stock apps feed one database, which feeds the Website and Links apps."></a>
 
-**[brick-web](https://github.com/BrickBot15996/brick-web)** is the web platform for BrickBot, the robotics team I mentor. It covers the public site, links page, CMS, parts inventory and accounts. Members use one login for all the team's apps, and the database enforces what each of them is allowed to do. The site also takes card donations. [See it live](https://dev.brickbot.ro/en/).<br>
+**[brick-web](https://github.com/BrickBot15996/brick-web)** is the web platform for BrickBot, the robotics team I mentor. It covers the public site, links page, CMS, parts inventory and accounts. Members use one login for all the team's apps, and the database enforces what each of them is allowed to do. The site also takes card donations. [See it live](https://apps.brickbot.ro/).<br>
 <sub>TypeScript, Astro, React, Tailwind CSS, Supabase, Cloudflare, Stripe</sub>
 
 <a href="https://github.com/BrickBot15996/new_quickstart"><img src="art/quickstart.svg" width="100%" alt="Quickstart: the framework our robots start from. BrickBot's robot drives along a planned path, opens the gate, takes in three balls and shoots them into the blue goal while it brakes. A timeline shows its Drive, Intake and Shoot commands."></a>
