@@ -79,15 +79,22 @@ def hero():
             fall = '' if i == 2 else f'{t1:.2f}%{{{prop}:{on}}}{t1 + 1.5:.2f}%{{{prop}:{off}}}'
             css += f'.{cls}{{animation:{cls} {dur}s linear infinite}}@keyframes {cls}{{0%{{{prop}:{first}}}{rise}{fall}100%{{{prop}:{last}}}}}'
     body += text('Open to internships, Bucharest or remote', 58, 446, 23, YELLOW, 100, 700)
-    # the car: braking and speed come from the bends of the real circuit
-    times, along = ';'.join(map(str, lap['time'])), ';'.join(map(str, lap['along']))
-    whole = d(pts + pts[:1])
-    for size, wide, fade in ((60, 3, .35), (34, 4.5, .5), (16, 6, .8)):
-        values = ';'.join(f'{size - k * 1000:.1f}' for k in lap['along'])
-        body += (f'<path class="moving" d="{whole}" pathLength="1000" fill="none" stroke="#FFF3C4" stroke-width="{wide}" stroke-opacity="{fade}" stroke-dasharray="{size} {1000 - size}">'
-                 f'<animate attributeName="stroke-dashoffset" dur="{dur}s" repeatCount="indefinite" calcMode="linear" keyTimes="{times}" values="{values}"/></path>')
+    # The car: braking and speed come from the bends of the real circuit. It moves by CSS, like the sectors, so one
+    # clock runs everything; SMIL can stall in Safari, and a moving dash leaves stray lines there.
+    turn, frames = 0, ''
+    for i, ((x, y), t) in enumerate(zip(pts + pts[:1], lap['time'] + [1])):
+        (px, py), (qx, qy) = pts[i % len(pts) - 1], pts[(i + 1) % len(pts)]
+        way = math.degrees(math.atan2(qy - py, qx - px))
+        turn = way if i == 0 else turn + (way - turn + 180) % 360 - 180  # never the long way round
+        frames += f'{t * 100:.2f}%{{transform:translate({x}px,{y}px) rotate({turn:.0f}deg)}}'
+    css += f'.car{{animation:car {dur}s linear infinite}}@keyframes car{{{frames}}}'
+    n = 16  # the trail: small pieces driving the same lap a little later
+    for i in range(n, 0, -1):
+        k = 1 - i / (n + 1)
+        body += (f'<rect class="moving car" style="animation-delay:{i * .045 - dur:.3f}s" x="-6" y="{-1 - 2 * k:.1f}" width="12" height="{2 + 4 * k:.1f}" '
+                 f'rx="{1 + 2 * k:.1f}" fill="#FFF3C4" opacity="{.08 + .62 * k:.2f}"/>')
     car = f'<circle r="15" fill="{YELLOW}" opacity=".28"/><path d="M-10-5.500H3L11-2V2L3 5.500H-10z" fill="{YELLOW}" stroke="#15193F" stroke-width="2" stroke-linejoin="round"/><path d="M-3-2.500h5v5h-5z" fill="#15193F"/>'
-    body += (f'<g class="moving">{car}<animateMotion dur="{dur}s" repeatCount="indefinite" rotate="auto" path="{whole}" calcMode="linear" keyTimes="{times}" keyPoints="{along}"/></g>')
+    body += f'<g class="moving car">{car}</g>'
     (x0, y0), (x1, y1) = pts[0], pts[2]
     body += f'<g class="still" transform="translate({x0} {y0}) rotate({math.degrees(math.atan2(y1 - y0, x1 - x0)):.1f})">{car}</g>'
     save('name', h, DUSK, body, css)
