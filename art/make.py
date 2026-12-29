@@ -1,4 +1,4 @@
-"""Draws every SVG in this folder. Run: pip install fonttools numpy pillow && python art/make.py
+"""Draws every SVG in this folder. Run: pip install fonttools && python art/make.py
 
 GitHub shows SVGs as images: no scripts, no web fonts. So text becomes outlines and motion is CSS or SMIL.
 """
@@ -8,19 +8,16 @@ import math
 import re
 import xml.etree.ElementTree as ET
 from functools import cache
-from io import BytesIO
 from pathlib import Path
 
-import numpy as np
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).parent
 W = 1200
-ROYAL, PALE, YELLOW, ORANGE = '#2648D8', '#F3F6FF', '#FFD84D', '#FF6A2B'
+DUSK, PALE, YELLOW, ORANGE = '#20244F', '#F3F6FF', '#FFD84D', '#FF6A2B'
 
 
 @cache
@@ -58,67 +55,42 @@ def save(name, h, bg, body, css='', w=W, r=28):
     print(f'{name}.svg {len(svg) // 1024} KB')
 
 
-def simplify(pts, tol=0.35):
-    """Ramer-Douglas-Peucker: drops points that sit on a straight line."""
-    (x0, y0), (x1, y1) = pts[0], pts[-1]
-    if len(pts) < 3:
-        return pts
-    d = [abs(y0 + (y1 - y0) * (x - x0) / (x1 - x0) - y) for x, y in pts]
-    i = max(range(len(d)), key=d.__getitem__)
-    return [pts[0], pts[-1]] if d[i] < tol else simplify(pts[:i + 1], tol)[:-1] + simplify(pts[i:], tol)
-
-
-def line(pts):
-    return 'M' + 'L'.join(f'{x:g} {y:.1f}' for x, y in simplify(pts))
-
-
-# --- Name: telemetry lines that rise where the letters are ---------------------------------------
+# --- Hero: a lap of Silverstone at dusk; its three sectors are the three things I do ------------------------
 def hero():
-    h, gap, lift = 690, 10, 19
-    buf = BytesIO()
-    font(150, 900)[0].save(buf)
-    mask = Image.new('L', (W, h))
-    for word, base in (('MARIUS', 287), ('BAICAN', 530)):
-        big = Image.new('L', (3000, 600))
-        ImageDraw.Draw(big).text((100, 50), word, 255, ImageFont.truetype(BytesIO(buf.getvalue()), 400))
-        big = big.crop(big.getbbox()).resize((1080, 200), Image.LANCZOS)
-        mask.paste(big, (60, base - 200))
-    solid = np.asarray(mask) / 255
-    soft = np.asarray(mask.filter(ImageFilter.GaussianBlur(3))) / 255
-    out = ''
-    for n, y in enumerate(range(50, 560, gap)):
-        xs = range(0, W + 1, 3)
-        def height(x):
-            c = min(x, W - 1)
-            ripple = 2.5 * math.sin(x / 47 + n * .55) + 1.8 * math.sin(x / 19 - n * .8)
-            return -(lift * soft[y][c] + ripple * (1 - soft[y][c]))
-        pts = [(x, height(x)) for x in xs]
-        runs, run = [], []
-        for p in pts:
-            if solid[y][min(p[0], W - 1)] > .5:
-                run.append(p)
-            elif run:
-                runs.append(run)
-                run = []
-        bright = ''.join(line(r) for r in runs if len(r) > 1)
-        d = line(pts)
-        pulse = ''
-        if n % 6 == 2:
-            pulse = (f'<path class="p" d="{d}" pathLength="100" stroke="{YELLOW}" stroke-width="6" '
-                     f'style="animation-duration:{4 + n * 7 % 5}s;animation-delay:{2 + n * 5 % 7 * .6:.1f}s"/>')
-        out += (f'<g transform="translate(0 {y})"><g class="r" style="animation-delay:{n * .035:.2f}s">'
-                f'<g class="s" style="animation-delay:{2.6 - n * .16:.2f}s">'
-                f'<path fill="{ROYAL}" stroke="none" d="{d}V{gap * 2}H0Z"/>'
-                f'<path stroke="#5B78F0" stroke-width="1.6" d="{d}"/>'
-                f'<path stroke="{PALE}" stroke-width="5" d="{bright}"/>{pulse}</g></g></g>')
-    css = ('.r{animation:r 1.4s cubic-bezier(.2,.9,.25,1) both}@keyframes r{from{transform:scaleY(0)}}'
-           '.s{animation:s 3.6s ease-in-out infinite alternate}@keyframes s{from{transform:scaleY(1.12)}to{transform:scaleY(.45)}}'
-           '.p{stroke-dasharray:5 200;stroke-dashoffset:6;animation:p linear infinite both}@keyframes p{to{stroke-dashoffset:-101}}')
-    body = f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{out}</g><rect y="565" width="{W}" height="125" fill="{ROYAL}"/>'
-    body += text('Full-stack dev', 60, 622, 42, PALE, 125, 800) + text('Robotics', 780, 622, 42, PALE, 125, 800, .5)
-    body += text('CAD', 1140, 622, 42, PALE, 125, 800, 1)
-    body += text('Open to internships, Bucharest or remote', 60, 664, 27, YELLOW, 100, 700)
-    save('name', h, ROYAL, body, css)
+    h, dur = 520, 16
+    lap = json.loads((HERE / 'silverstone.json').read_text())
+    data = base64.b64encode((HERE / 'silverstone.webp').read_bytes()).decode()
+    pts, (a, b) = lap['path'], lap['sectors']
+    d = lambda p: 'M' + 'L'.join(f'{x} {y}' for x, y in p)
+    ends = (0, *lap['sectorTimes'], 1)
+    body = (f'<image width="{W}" height="{h}" preserveAspectRatio="xMidYMid slice" href="data:image/webp;base64,{data}"/>'
+            f'<linearGradient id="s"><stop offset="0" stop-color="{DUSK}" stop-opacity=".92"/><stop offset=".55" stop-color="{DUSK}" stop-opacity=".5"/>'
+            f'<stop offset="1" stop-color="{DUSK}" stop-opacity="0"/></linearGradient><rect width="640" height="{h}" fill="url(#s)"/>')
+    body += text('Marius Baican', 58, 122, 48, '#fff', 125, 900)
+    css = ''
+    sectors = pts[:a + 1], pts[a:b + 1], pts[b:] + pts[:1]
+    for i, (name, part) in enumerate(zip(('Full-stack dev', 'Robotics', 'CAD'), sectors)):
+        t0, t1, y = ends[i] * 100, ends[i + 1] * 100, 212 + i * 54
+        body += f'<path class="o{i}" opacity="0" d="{d(part)}" fill="none" stroke="{YELLOW}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>'
+        body += text(name, 58, y, 38, PALE, 115, 800, 0, f'class="n{i}"')
+        for cls, prop, off, on in ((f'o{i}', 'opacity', 0, .6), (f'n{i}', 'fill', PALE, YELLOW)):
+            first, last = (on if i == 0 else off), (on if i == 2 else off)
+            rise = '' if i == 0 else f'{t0:.2f}%{{{prop}:{off}}}{t0 + 1.5:.2f}%{{{prop}:{on}}}'
+            fall = '' if i == 2 else f'{t1:.2f}%{{{prop}:{on}}}{t1 + 1.5:.2f}%{{{prop}:{off}}}'
+            css += f'.{cls}{{animation:{cls} {dur}s linear infinite}}@keyframes {cls}{{0%{{{prop}:{first}}}{rise}{fall}100%{{{prop}:{last}}}}}'
+    body += text('Open to internships, Bucharest or remote', 58, 446, 23, YELLOW, 100, 700)
+    # the car: braking and speed come from the bends of the real circuit
+    times, along = ';'.join(map(str, lap['time'])), ';'.join(map(str, lap['along']))
+    whole = d(pts + pts[:1])
+    for size, wide, fade in ((60, 3, .35), (34, 4.5, .5), (16, 6, .8)):
+        values = ';'.join(f'{size - k * 1000:.1f}' for k in lap['along'])
+        body += (f'<path class="moving" d="{whole}" pathLength="1000" fill="none" stroke="#FFF3C4" stroke-width="{wide}" stroke-opacity="{fade}" stroke-dasharray="{size} {1000 - size}">'
+                 f'<animate attributeName="stroke-dashoffset" dur="{dur}s" repeatCount="indefinite" calcMode="linear" keyTimes="{times}" values="{values}"/></path>')
+    car = f'<circle r="15" fill="{YELLOW}" opacity=".28"/><path d="M-10-5.500H3L11-2V2L3 5.500H-10z" fill="{YELLOW}" stroke="#15193F" stroke-width="2" stroke-linejoin="round"/><path d="M-3-2.500h5v5h-5z" fill="#15193F"/>'
+    body += (f'<g class="moving">{car}<animateMotion dur="{dur}s" repeatCount="indefinite" rotate="auto" path="{whole}" calcMode="linear" keyTimes="{times}" keyPoints="{along}"/></g>')
+    (x0, y0), (x1, y1) = pts[0], pts[2]
+    body += f'<g class="still" transform="translate({x0} {y0}) rotate({math.degrees(math.atan2(y1 - y0, x1 - x0)):.1f})">{car}</g>'
+    save('name', h, DUSK, body, css)
 
 
 # --- Pallow: friends settling on the sofa ---------------------------------------------------------
@@ -286,27 +258,6 @@ def quickstart():
     save('quickstart', h, '#000', body + EDGE.replace('height="477"', f'height="{h - 3}"'), css)
 
 
-# --- AI agent: the think, act, read loop, calling its four real tools --------------------------------------
-def agent():
-    h, ink, bg = 440, '#3A0A2C', '#FF9FD0'
-    track = 'M860 70H1010A150 150 0 0 1 1010 370H710A150 150 0 0 1 710 70H860'
-    body = f'<path d="{track}" fill="none" stroke="{ink}" stroke-width="40"/><path d="{track}" fill="none" stroke="{bg}" stroke-width="3" stroke-dasharray="14 14"/>'
-    body += f'<path class="run" d="{track}" pathLength="100" fill="none" stroke="#FFE14D" stroke-width="16" stroke-linecap="round"/>'
-    for i, (name, x, y) in enumerate((('Think', 860, 70), ('Act', 1060, 361), ('Read', 660, 361))):
-        w = width(name, 32, 110, 800) + 48
-        body += (f'<g class="st" style="transform-origin:{x}px {y}px;animation-delay:{(0, 1.135, 1.865)[i]}s"><rect x="{x - w / 2:.0f}" y="{y - 32}" width="{w:.0f}" height="64" rx="16" fill="#fff" stroke="{ink}" stroke-width="6"/>'
-                 f'{text(name, x, y + 11, 32, ink, 110, 800, .5)}</g>')
-    for i, tool in enumerate(('get_files_info', 'get_file_content', 'write_file', 'run_python_file')):
-        body += text(tool, 860, 232, 37, ink, 90, 800, .5, f'class="tool{" first" if i == 0 else ""}" style="animation-delay:{i * 3}s"')
-    body += text('AI agent', 60, 150, 72, ink, 125, 900)
-    for i, s in enumerate(('Give it a task.', 'It reads, writes', 'and runs the code.')):
-        body += text(s, 60, 222 + i * 44, 36, ink, 100, 700)
-    css = ('.run{stroke-dasharray:9 91;animation:run 3s linear infinite}@keyframes run{from{stroke-dashoffset:9}to{stroke-dashoffset:-91}}'
-           '.st{animation:st 3s infinite both}@keyframes st{0%,14%,100%{transform:none}5%{transform:scale(1.13)}}'
-           '.tool{opacity:0;animation:tool 12s infinite both}.first{opacity:1}@keyframes tool{0%{opacity:0;transform:translateY(14px)}3%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-14px)}}')
-    save('ai-agent', h, bg, body, css)
-
-
 # --- Top 10: the rank races down from 8,000 and lands, next to the robot that did it --------------------------
 def top10():
     h, dur, land = 480, 16, 11  # land: when the count stops, in % of the loop
@@ -338,13 +289,13 @@ def top10():
 
 # --- Stack: a grid of logos; a wave lights each one up in its own colour ------------------------------------
 def stack():
-    ink, bg, dur = '#160B3A', '#8A6BFF', 7
+    ink, tile_bg, dur = '#0E1130', '#333A78', 7
     x0, across, gap, tall = 48, 1104, 12, 128
     lum = lambda c: sum(int(c[i:i + 2], 16) * k for i, k in ((1, .299), (3, .587), (5, .114)))
     body, css = '', f'.lit{{animation:lit {dur}s ease-in-out infinite backwards}}@keyframes lit{{0%,30%,100%{{opacity:0}}6%,20%{{opacity:1}}}}'
     y = 44
     for r, (title, icons) in enumerate(json.loads((HERE / 'icons.json').read_text()).items()):
-        body += anek(title, x0, y + 26, 32, ink)
+        body += anek(title, x0, y + 26, 32, PALE)
         y += 46
         wide = (across - gap * (len(icons) - 1)) / len(icons)
         for i, icon in enumerate(icons):
@@ -355,9 +306,9 @@ def stack():
                         f'<path transform="translate({x + wide / 2 - 28:.1f} {y + 18}) scale({k:.4f})" fill="{on}" fill-rule="evenodd" d="{icon["path"]}"/>'
                         + anek(icon['name'], x + wide / 2, y + 108, 20, on, 88, 650, .5))
             delay = (x + wide / 2) / W * 2.6 + r * .35
-            body += tile(ink, '#fff') + f'<g class="lit" style="animation-delay:{delay:.2f}s">{tile(color, ink if lum(color) > 120 else "#fff")}</g>'
+            body += tile(tile_bg, '#fff') + f'<g class="lit" style="animation-delay:{delay:.2f}s">{tile(color, ink if lum(color) > 120 else "#fff")}</g>'
         y += tall + 26
-    save('stack', y + 18, bg, body, css)
+    save('stack', y + 18, DUSK, body, css)
 
 
 def button(name, label, bg, ink):
@@ -367,7 +318,7 @@ def button(name, label, bg, ink):
 
 
 if __name__ == '__main__':
-    for draw in (hero, pallow, brickdocs, brickweb, quickstart, agent, top10, stack):
+    for draw in (hero, pallow, brickdocs, brickweb, quickstart, top10, stack):
         draw()
     button('linkedin', 'LinkedIn', '#1F57E0', '#fff')
     button('email', 'Email', ORANGE, '#2B0F04')

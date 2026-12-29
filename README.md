@@ -1,4 +1,4 @@
-<img src="art/name.svg" width="100%" alt="Marius Baican. Full-stack dev, robotics, CAD. Open to internships, Bucharest or remote.">
+<img src="art/name.svg" width="100%" alt="Marius Baican. Full-stack dev, robotics, CAD. Open to internships, Bucharest or remote. A car laps a small model of Silverstone at dusk, and each of its three sectors lights up one of the three fields.">
 
 I'm a Computer Science and Engineering student at POLITEHNICA Bucharest. I build web platforms, from the database to the interface, and mentor a robotics team. I also watch a lot of Formula 1.
 
@@ -47,3 +47,5 @@ I built accessible interfaces in React and Next.js and connected them to backend
 ## Contact
 
 <a href="https://linkedin.com/in/mariusbaican"><img src="art/linkedin.svg" width="49%" alt="LinkedIn"></a> <a href="mailto:marius.baican18@gmail.com"><img src="art/email.svg" width="49%" alt="Email"></a>
+
+<sub>Silverstone is drawn from map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and <a href="https://github.com/bacinger/f1-circuits">f1-circuits</a>.</sub>
